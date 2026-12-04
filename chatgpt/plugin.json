@@ -50,14 +50,14 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Missing invoices: bank payments from last month that have no invoice.",
-              "prompt": "Which bank payments from last month in Demo Studio Exemplu SRL still have no invoice?",
+              "description": "Missing invoices: bank payments from one month that have no invoice.",
+              "prompt": "Which bank payments from October 2026 in Demo Studio Exemplu SRL still have no invoice?",
               "tools_triggered": "invoices_get_missing",
-              "expected_behavior": "Lists last month's bank payments with no invoice, grouped by counterparty, each with its date and amount in its currency."
+              "expected_behavior": "Lists the October 2026 bank payments with no invoice, grouped by counterparty, each with its date and amount in its currency."
             },
             {
-              "description": "Unmatched bank payments above an amount in the current quarter.",
-              "prompt": "Show my unmatched outgoing bank payments over 500 RON this quarter.",
+              "description": "Unmatched bank payments above an amount since a given date.",
+              "prompt": "Show my unmatched outgoing bank payments over 500 RON since 1 October 2026.",
               "tools_triggered": "transactions_get_unmatched",
               "expected_behavior": "Lists the unmatched outgoing payments above 500 RON since 1 October 2026 with date, counterparty and amount, exactly two: 1,238.87 RON to Demo Software Licente SRL on 16 October 2026 and 1,549.34 RON to Demo Contabilitate Exemplu SRL on 18 October 2026. Incoming payments are not listed."
             },

@@ -1,6 +1,6 @@
 """Checks the ChatGPT plugin ZIP before upload.
 
-Two layers, both from OpenAI's own documentation (read 2026-10-23):
+Two layers, both from OpenAI's own documentation (read 2026-10-23, re-read 2026-12-04):
 1. The published Agent Plugins JSON schemas for plugin.json and mcp.json.
 2. The final directory-submission rules from
    https://developers.openai.com/plugins/deploy/submission-errors and
@@ -137,6 +137,10 @@ for c in pos:
 for banned in ("test_credentials", "reviewer_instructions"):
     if banned in review: err(f"review.{banned} is rejected in the ZIP")
 if not isinstance(review.get("commerce"), bool): err("review.commerce must be a boolean")
+demo = review.get("demo_recording_url")
+if demo is None:
+    print("WARNING review.demo_recording_url is not in the ZIP: MCP review requires it; enter it in the portal's review form")
+elif not re.fullmatch(r"https://[^/@\s]+(/\S*)?", demo): err("review.demo_recording_url: not an HTTPS URL without credentials")
 pub = oa.get("publication", {})
 if not pub.get("release_notes", "").strip(): err("release_notes missing")
 for loc, tr in (pub.get("translations") or {}).items():
