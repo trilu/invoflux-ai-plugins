@@ -4,7 +4,13 @@ The Invoflux connector and skills for AI assistants. The connector itself works 
 
 ## What you get
 
-- **The Invoflux connector** (`https://mcp.invoflux.com/mcp`): read invoices, transactions, suppliers, spending and what you owe; with your permission, link payments, record cash payments, tag, ignore or move invoices, send documents and build period exports. You choose read only or read and act when you connect.
+- **The Invoflux connector** (`https://mcp.invoflux.com/mcp`). You choose what it may do when you connect: read only, read and act, and (separately, off by default) prepare invoices.
+  - **Read:** invoices, bank transactions, suppliers, spending and what you owe.
+  - **Act on your books:** send documents to Invoflux, link or unlink a payment and its invoice, record or undo a cash payment, edit invoice fields, tag, note, mark duplicates, ignore a document (and restore it), move an invoice to another of your companies, start an e-Factura or bank sync, run automatic matching and build period exports.
+  - **Share:** create a link to an invoice PDF that anyone with the link can open for 7 days, short-lived download links, and a link for uploading a document.
+  - **Issue invoices:** the assistant prepares a draft and asks for your confirmation. Nothing is issued until you open the link, signed in to Invoflux, and confirm that exact draft. On your confirmation the invoice gets its number and, when the request says so, is sent to e-Factura (ANAF) and emailed to your client. An issued invoice is final; only a credit note reverses it.
+  - **For accounting firms** (these tools appear only for an accountant's account): see each client's missing documents and month-close status, mark an invoice reviewed, invite a client by email (the email is sent at once), revoke a pending invitation, and set up a client company your firm manages.
+  - **Limits:** it never deletes invoices, never sends or receives payments, and never issues an invoice or sends one to e-Factura without your confirmation in Invoflux. Every action is recorded.
 - **Skills:**
   - `month-end-close`: check that a month is complete.
   - `find-missing-invoices`: payments with no invoice, by supplier.
